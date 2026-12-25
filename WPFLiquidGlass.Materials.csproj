@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Description>A WPF backdrop material with blur, edge refraction, dispersion, and highlights.</Description>
+    <Authors>刘冲</Authors>
+    <Copyright>Copyright © 2026 刘冲</Copyright>
+    <PackageProjectUrl>https://github.com/scung-cn/WPFLiquidGlass.Materials</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/scung-cn/WPFLiquidGlass.Materials</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
+    <PackageTags>WPF;LiquidGlass;UI;Glass;Refraction;Blur</PackageTags>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Remove="LiquidGlassEffect.ps" />
+    <Resource Include="LiquidGlassEffect.ps" />
+    <None Update="README.md" Pack="true" PackagePath="\" />
+  </ItemGroup>
+
+  <Target Name="RebuildShader">
+    <Exec Command="powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File &quot;$(MSBuildProjectDirectory)\CompileShader.ps1&quot; -SourceFile &quot;$(MSBuildProjectDirectory)\GlassRefraction.fx&quot; -OutputFile &quot;$(MSBuildProjectDirectory)\LiquidGlassEffect.ps&quot; -FxcPath &quot;$(FxcPath)&quot;" />
+  </Target>
+</Project>
