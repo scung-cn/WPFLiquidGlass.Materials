@@ -45,16 +45,27 @@ xmlns:glass="clr-namespace:WPFLiquidGlass.Materials;assembly=WPFLiquidGlass.Mate
 在仓库根目录运行：
 
 ```powershell
-dotnet pack .\WPFLiquidGlass.Materials\WPFLiquidGlass.Materials.csproj -c Release
+dotnet pack .\WPFLiquidGlass.Materials.csproj -c Release
 ```
 
 编译好的着色器内嵌在库中。修改 `GlassRefraction.fx` 后，用 Windows SDK 的 FXC 重新生成字节码：
 
 ```powershell
-dotnet msbuild .\WPFLiquidGlass.Materials\WPFLiquidGlass.Materials.csproj -t:RebuildShader
+dotnet msbuild .\WPFLiquidGlass.Materials.csproj -t:RebuildShader
 ```
 
 FXC 位于自定义位置时，可加上 `-p:FxcPath="C:\path\to\fxc.exe"`。
+
+## 发布到 NuGet.org
+
+推送 `v1.2.3` 这样的 Git 标签会触发 GitHub Actions 的 `publish-nuget.yml`，在 Windows 上构建并打包，再通过 NuGet Trusted Publishing 使用短期凭据发布。工作流也支持 `v1.2.3-rc.1` 这样的预发布版本。
+
+```powershell
+git tag v1.2.3
+git push origin v1.2.3
+```
+
+发布前确认标签指向预期提交，且该版本尚未发布。NuGet.org 上已发布的版本不能覆盖。可信发布策略需要与仓库和工作流文件名一致。
 
 ## 作者与许可
 
